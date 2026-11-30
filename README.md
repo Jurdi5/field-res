@@ -35,14 +35,14 @@ Proyecto Integrador de Desarrollo en la Nube, ITESO, otono 2026.
 | DynamoDB | Reservas, horarios ocupados (slots) y canchas |
 | SNS | Notificaciones por correo de reservas confirmadas y canceladas |
 | S3 | Sitio estatico del frontend y fotos de las canchas |
-| CloudWatch | Logs de las Lambdas |
+| CloudWatch | Logs de las Lambdas, dashboard y alarmas de errores |
 
 ## Estructura
 
 ```
 backend/     Lambdas en Python 3.12
 frontend/    Sitio estatico (HTML, CSS y JS sin dependencias)
-infra/       Scripts en bash para crear la infraestructura y desplegar
+infra/       Scripts en bash para crear la infraestructura, desplegar y monitorear
 local/       Servidor para correr todo en local con AWS simulado
 tests/       Pruebas con pytest + moto
 docs/        Documentacion de cada flujo
@@ -89,6 +89,16 @@ Los scripts estan pensados para correr en la terminal del Learner Lab, que ya ti
    ```
 
 7. Abrir la URL del frontend, entrar con un correo y dar clic en **Activar avisos**. AWS manda un correo de confirmacion y hay que dar clic en **Confirm subscription**, si no, no llegan las notificaciones.
+
+### Monitoreo
+
+Crea el dashboard `fieldres-dashboard` en CloudWatch y una alarma de errores por cada Lambda y otra para los errores 5xx de la API:
+
+```bash
+bash infra/monitoreo.sh
+```
+
+Al final imprime la liga del dashboard. Tiene invocaciones, errores y duracion de cada Lambda, peticiones y latencia de la API, correos de SNS, consumo de DynamoDB y el estado de las alarmas. Las alarmas no mandan correo, solo cambian de estado en la consola. Se puede correr varias veces.
 
 ### Actualizar
 
@@ -160,4 +170,4 @@ pytest -q
 | Flujo 2: cancelar reserva | listo |
 | Flujo 3: alta de canchas con fotos | listo |
 | CI/CD con GitHub Actions | pendiente |
-| Monitoreo (metricas, alarmas, dashboard) | pendiente |
+| Monitoreo: dashboard y alarmas en CloudWatch | listo |
